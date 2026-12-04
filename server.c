@@ -31,24 +31,20 @@ int main() {
 	while (1) {
 		// TODO:
 		// read requests from serverFIFO
-
-
-
-
-
-
+		memset(&req, 0, sizeof(struct message));
+		ssize_t bytesRead = read(server, &req, sizeof(struct message));
+		if(bytesRead == 0) continue;
 		printf("Received a request from %s to send the message %s to %s.\n",req.source,req.msg,req.target);
-
+		
 		// TODO:
 		// open target FIFO and write the whole message struct to the target FIFO
 		// close target FIFO after writing the message
-
-
-
-
-
-
-
+		target = open(req.target, O_WRONLY);
+		if(write(target, &req, sizeof(struct message)) == -1){
+			printf("an error has occured\n");
+			continue; 
+		}
+		close(target);
 	}
 	close(server);
 	close(dummyfd);

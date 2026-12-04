@@ -1,0 +1,6 @@
+*.dSYM
+serverFIFO
+user1
+user2
+rsh
+server
